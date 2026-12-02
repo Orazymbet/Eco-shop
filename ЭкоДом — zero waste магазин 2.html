@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ЭкоДом — zero waste магазин</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f4ec;--card:#fff;--ink:#1d2b22;--mute:#5d6b61;--g:#2f7d4f;--g2:#d9ecd9;--acc:#e9a23b;--line:#e3e0d2}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--card:#1b261f;--ink:#eaf2ec;--mute:#9fb0a4;--g:#5fc489;--g2:#22362a;--acc:#f0b44f;--line:#2b3a30}}
+:root[data-theme="dark"]{--bg:#121a15;--card:#1b261f;--ink:#eaf2ec;--mute:#9fb0a4;--g:#5fc489;--g2:#22362a;--acc:#f0b44f;--line:#2b3a30}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--card)}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--card);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;height:60px}
+.logo{font-weight:800;font-size:20px;color:var(--g);text-decoration:none;margin-right:auto}
+.nav a.l{color:var(--ink);text-decoration:none;font-size:15px}
+.nav a.l:hover{color:var(--g)}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;transition:transform .15s,background .2s,box-shadow .2s}
+button:active{transform:scale(.95)}
+.btn{background:var(--g);color:#fff;padding:12px 24px;font-weight:600}
+.btn:hover{box-shadow:0 6px 18px rgba(47,125,79,.35);transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--g);border:2px solid var(--g)}
+.ib{background:var(--g2);color:var(--ink);width:40px;height:40px;font-size:18px;position:relative}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--acc);color:#222;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+@media(max-width:700px){.nav a.l{display:none}}
+.hero{padding:60px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:0 0 14px}
+h1 span{color:var(--g)}
+.hero p{color:var(--mute);font-size:18px;max-width:480px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.blob{background:var(--g2);border-radius:40% 60% 55% 45%/50% 40% 60% 50%;aspect-ratio:1;display:grid;place-items:center;max-width:340px;margin:auto;width:100%;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(2deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 50px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--g)}
+.stat small{color:var(--mute)}
+section{padding:40px 0}
+h2{font-size:30px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 22px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:8px 16px;font-size:14px}
+.chip.on,.chip:hover{background:var(--g);color:#fff;border-color:var(--g)}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--g);border-color:transparent}
+#q{max-width:230px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.pic{aspect-ratio:1.15;display:grid;place-items:center;position:relative}
+.pic svg{width:62%;height:auto;transition:transform .3s}
+.card:hover .pic svg{transform:scale(1.1) rotate(-3deg)}
+.tag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.85);color:#1d4a30;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.fav{position:absolute;right:10px;top:10px;width:34px;height:34px;background:rgba(255,255,255,.85);font-size:16px;color:#c0392b}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{margin:0;font-size:17px}
+.cb small{color:var(--mute)}
+.co{color:var(--g);font-size:13px;font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
+.price{font-weight:800;font-size:18px}
+.add{background:var(--g);color:#fff;padding:9px 16px;font-size:14px;font-weight:600}
+.add:hover{background:var(--acc);color:#222}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:800px){.calc{grid-template-columns:1fr}}
+.sl{margin-bottom:18px}
+.sl label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+.sl label span{color:var(--g)}
+input[type=range]{padding:0;accent-color:var(--g);border:0}
+.res{background:var(--g2);border-radius:20px;padding:24px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.res .big{font-size:52px;font-weight:800;color:var(--g);line-height:1}
+.bar{height:12px;background:var(--card);border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--acc));transition:width .5s}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step b{font-size:30px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);margin:8px 0 0}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.cbox a.ct{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.cbox a.ct:hover{color:var(--g)}
+footer{text-align:center;color:var(--mute);padding:30px 0 40px;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:none}
+.ov.on{display:block}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:100;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.items{flex:1;overflow:auto;margin:14px 0}
+.it{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px;margin-bottom:8px}
+.it .m{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;flex:none}
+.it .m svg{width:70%}
+.it div.n{flex:1;font-size:14px}
+.q2 button{width:28px;height:28px;background:var(--g2);color:var(--ink)}
+.q2{display:flex;align-items:center;gap:6px}
+form.o{display:grid;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:99px;z-index:120;transition:transform .3s;font-size:15px}
+.toast.on{transform:translate(-50%,0)}
+.ok{text-align:center;padding:20px}
+.ok .big{font-size:56px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">🌿 ЭкоДом</a>
+<a class="l" href="#catalog">Каталог</a><a class="l" href="#calc">Калькулятор CO₂</a><a class="l" href="#faq">Вопросы</a><a class="l" href="#contacts">Контакты</a>
+<button class="ib" id="theme" title="Тема">🌙</button>
+<button class="ib" id="cartBtn" title="Корзина">🛒<span class="badge" id="cnt">0</span></button>
+</div></header>
+
+<main class="wrap" id="top">
+<div class="hero">
+<div>
+<h1>Живи без лишнего мусора. <span>Бери от природы только нужное.</span></h1>
+<p>Многоразовые бутылки, бамбуковые щётки, твёрдые шампуни и другие вещи, которые заменяют одноразовый пластик в вашей повседневности.</p>
+<div class="cta"><button class="btn" onclick="go('catalog')">Смотреть каталог</button><button class="btn o" onclick="go('calc')">Посчитать мою экономию CO₂</button></div>
+</div>
+<div class="blob"><svg viewBox="0 0 100 100" width="62%"><path d="M50 8C28 20 18 42 28 66c6 14 22 22 36 14 16-10 18-38 6-58-4-6-12-12-20-14z" fill="#2f7d4f"/><path d="M50 14c-2 22-4 44-2 74" stroke="#d9ecd9" stroke-width="3" fill="none"/><path d="M48 40l-14-8M48 56l-16-8M50 48l14-10M50 64l14-10" stroke="#d9ecd9" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div>
+</div>
+<div class="stats"><div class="stat"><b data-n="1200">0</b><small>счастливых клиентов</small></div><div class="stat"><b data-n="8400">0</b><small>кг CO₂ сэкономлено</small></div><div class="stat"><b data-n="35000">0</b><small>пластика предотвращено</small></div></div>
+
+<section id="catalog">
+<h2>Каталог</h2><p class="sub">Нажмите «В корзину», ❤ — чтобы сохранить в избранное.</p>
+<div class="tools" id="cats"></div>
+<div class="tools"><button class="chip" id="favOnly">❤ Только избранное</button><select id="sort" style="width:auto"><option value="0">Сортировка</option><option value="1">Дешевле</option><option value="2">Дороже</option><option value="3">Больше экономии CO₂</option></select><input id="q" placeholder="🔍 Поиск товара"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="calc">
+<h2>Калькулятор экономии CO₂</h2><p class="sub">Подвигайте ползунки: сколько одноразовых вещей вы используете в неделю?</p>
+<div class="calc">
+<div>
+<div class="sl"><label>🍼 Пластиковые бутылки <span id="v1">5</span></label><input type="range" id="s1" min="0" max="30" value="5"></div>
+<div class="sl"><label>🛍 Пластиковые пакеты <span id="v2">6</span></label><input type="range" id="s2" min="0" max="30" value="6"></div>
+<div class="sl"><label>☕ Одноразовые стаканчики <span id="v3">4</span></label><input type="range" id="s3" min="0" max="30" value="4"></div>
+<div class="sl"><label>🥤 Трубочки и приборы <span id="v4">3</span></label><input type="range" id="s4" min="0" max="30" value="3"></div>
+<div class="tools"><button class="chip" onclick="preset(2,3,1,1)">Минималист</button><button class="chip" onclick="preset(10,12,8,6)">Типичный день</button><button class="chip" onclick="preset(20,20,15,10)">Максимум</button></div>
+</div>
+<div class="res">
+<small>Вы можете сэкономить за год</small>
+<div class="big"><span id="kg">0</span> кг</div><small>CO₂ — столько же поглощают</small>
+<div><b id="trees" style="font-size:26px">0</b> 🌳 деревьев за год</div>
+<div class="bar"><i id="bar"></i></div>
+<small id="km"></small>
+<button class="btn" onclick="go('catalog')" style="margin-top:10px">Подобрать товары</button>
+</div></div>
+</section>
+
+<section>
+<h2>Как это работает</h2><p class="sub">Три шага к более чистой жизни.</p>
+<div class="steps"><div class="step"><b>1️⃣</b><h3>Выберите</h3><p>Добавьте товары в корзину из каталога.</p></div><div class="step"><b>2️⃣</b><h3>Оформите</h3><p>Оставьте имя, телефон и адрес — мы свяжемся.</p></div><div class="step"><b>3️⃣</b><h3>Получите</h3><p>Доставим в бумажной упаковке без пластика.</p></div></div>
+</section>
+
+<section id="faq">
+<h2>Частые вопросы</h2><p class="sub">Нажмите на вопрос, чтобы открыть ответ.</p>
+<details><summary>Сколько стоит доставка?</summary><p>Доставка по Алматы — 1 000 ₸, при заказе от 15 000 ₸ бесплатно.</p></details>
+<details><summary>Из чего вы упаковываете заказы?</summary><p>Только переработанный картон и бумажная лента. Никакого пластика и пупырчатой плёнки.</p></details>
+<details><summary>Как считается экономия CO₂?</summary><p>Мы берём усреднённые данные о выбросах при производстве одноразовых вещей. Это оценка, а не точное измерение.</p></details>
+<details><summary>Можно ли вернуть товар?</summary><p>Да, в течение 14 дней, если товар не использован.</p></details>
+</section>
+
+<section id="contacts">
+<h2>Контакты</h2><p class="sub">Напишите или позвоните — ответим быстро.</p>
+<div class="contact">
+<div class="cbox"><a class="ct" href="tel:87778241684">📞 <span><b>87778241684</b><br><small>Позвонить</small></span></a>
+<a class="ct" href="https://wa.me/77778241684" target="_blank" rel="noopener">💬 <span><b>WhatsApp</b><br><small>Написать в мессенджер</small></span></a>
+<a class="ct" href="mailto:aisuorazimbet@gmail.com">✉️ <span><b>aisuorazimbet@gmail.com</b><br><small>Написать на почту</small></span></a></div>
+<div class="cbox"><h3 style="margin-top:0">Быстрое сообщение</h3>
+<div style="display:grid;gap:8px"><input id="mn" placeholder="Ваше имя"><textarea id="mt" rows="4" placeholder="Ваш вопрос"></textarea><button class="btn" id="send">Отправить на почту</button></div></div>
+</div>
+</section>
+</main>
+<footer>© 2026 ЭкоДом · Zero waste магазин · 87778241684 · aisuorazimbet@gmail.com</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer">
+<div class="dh"><h2 style="margin:0">Корзина</h2><button class="ib" id="close">✕</button></div>
+<div class="items" id="items"></div>
+<div id="foot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+function ico(t,c){var s='<svg viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">';
+var m={
+brush:'<rect x="44" y="30" width="12" height="62" rx="6" fill="#d9b27c"/><rect x="40" y="10" width="20" height="26" rx="4" fill="#fff"/><path d="M44 12v20M50 12v20M56 12v20" stroke="#2f7d4f" stroke-width="3"/>',
+bottle:'<rect x="40" y="6" width="20" height="12" rx="3" fill="#444"/><rect x="32" y="18" width="36" height="76" rx="14" fill="#5b8fb9"/><rect x="38" y="38" width="8" height="40" rx="4" fill="#fff" opacity=".4"/>',
+wrap:'<rect x="14" y="22" width="72" height="56" rx="6" fill="#f4d58d" stroke="#c9902b" stroke-width="3"/><path d="M26 40l12-8 12 8 12-8 12 8M26 60l12-8 12 8 12-8 12 8" stroke="#c9902b" stroke-width="3" fill="none"/>',
+bag:'<path d="M22 34h56l6 58H16z" fill="#c9b27f"/><path d="M34 34c0-18 32-18 32 0" stroke="#8a6f37" stroke-width="5" fill="none"/><path d="M26 50h48M24 64h52M22 78h56" stroke="#8a6f37" stroke-width="2"/>',
+shampoo:'<rect x="14" y="40" width="72" height="36" rx="18" fill="#a77bc4"/><circle cx="34" cy="56" r="4" fill="#fff" opacity=".7"/><circle cx="54" cy="52" r="3" fill="#fff" opacity=".7"/><circle cx="68" cy="62" r="5" fill="#fff" opacity=".7"/>',
+straw:'<path d="M30 90L62 12" stroke="#9aa5ad" stroke-width="9"/><path d="M48 90L78 20" stroke="#c0c8cd" stroke-width="9"/><path d="M66 90L90 34" stroke="#9aa5ad" stroke-width="9"/>',
+pads:'<circle cx="38" cy="42" r="24" fill="#fff" stroke="#e0b0b0" stroke-width="3"/><circle cx="62" cy="62" r="24" fill="#fbe6e6" stroke="#e0b0b0" stroke-width="3"/><circle cx="62" cy="62" r="10" fill="none" stroke="#e0b0b0" stroke-width="2"/>',
+jar:'<rect x="26" y="10" width="48" height="14" rx="4" fill="#b88a4a"/><rect x="20" y="24" width="60" height="68" rx="14" fill="#cfe8ef" stroke="#8fb9c6" stroke-width="3"/><path d="M26 66h48v14a12 12 0 01-12 12H38a12 12 0 01-12-12z" fill="#e9a23b"/>'};
+return s+m[t]+'</svg>'}
+var P=[
+{id:1,n:'Бамбуковая зубная щётка',c:'Гигиена',p:900,co:4,t:'brush',bg:'#e6f0d6',d:'Набор из 4 шт., мягкая щетина'},
+{id:2,n:'Стальная бутылка 750 мл',c:'Кухня',p:7500,co:60,t:'bottle',bg:'#d6e8f5',d:'Держит тепло 12 часов'},
+{id:3,n:'Воск-обёртки для еды',c:'Кухня',p:4200,co:12,t:'wrap',bg:'#fbefcf',d:'3 размера, заменяют плёнку'},
+{id:4,n:'Эко-сетка для овощей',c:'Покупки',p:2800,co:8,t:'bag',bg:'#efe6d2',d:'Набор из 5 мешочков из хлопка'},
+{id:5,n:'Твёрдый шампунь',c:'Гигиена',p:2300,co:7,t:'shampoo',bg:'#ecdff5',d:'Заменяет 2–3 бутылки шампуня'},
+{id:6,n:'Набор стальных трубочек',c:'Кухня',p:2000,co:5,t:'straw',bg:'#e4e9ec',d:'3 трубочки + щёточка'},
+{id:7,n:'Многоразовые ватные диски',c:'Гигиена',p:2600,co:6,t:'pads',bg:'#fbe6e6',d:'10 шт. + мешочек для стирки'},
+{id:8,n:'Стеклянные банки для круп',c:'Покупки',p:5400,co:10,t:'jar',bg:'#dcebf0',d:'Набор из 6 банок с крышкой'}];
+var cart={},fav={},cat='Все',onlyFav=false;
+function fmt(n){return n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' ₸'}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},1800)}
+function go(id){$(id).scrollIntoView({behavior:'smooth'})}
+function cats(){var c=['Все','Кухня','Гигиена','Покупки'];$('cats').innerHTML=c.map(function(x){return '<button class="chip'+(x==cat?' on':'')+'" data-c="'+x+'">'+x+'</button>'}).join('')}
+$('cats').onclick=function(e){var c=e.target.dataset.c;if(c){cat=c;cats();render()}};
+$('favOnly').onclick=function(){onlyFav=!onlyFav;this.classList.toggle('on',onlyFav);render()};
+$('q').oninput=render;$('sort').onchange=render;
+function render(){
+var q=$('q').value.toLowerCase(),s=$('sort').value;
+var L=P.filter(function(p){return(cat=='Все'||p.c==cat)&&p.n.toLowerCase().indexOf(q)>-1&&(!onlyFav||fav[p.id])});
+if(s==1)L.sort(function(a,b){return a.p-b.p});if(s==2)L.sort(function(a,b){return b.p-a.p});if(s==3)L.sort(function(a,b){return b.co-a.co});
+$('grid').innerHTML=L.length?L.map(function(p){return '<div class="card"><div class="pic" style="background:'+p.bg+'"><span class="tag">'+p.c+'</span><button class="fav" data-f="'+p.id+'">'+(fav[p.id]?'♥':'♡')+'</button>'+ico(p.t)+'</div><div class="cb"><h3>'+p.n+'</h3><small>'+p.d+'</small><span class="co">🌱 −'+p.co+' кг CO₂ в год</span><div class="row"><span class="price">'+fmt(p.p)+'</span><button class="add" data-a="'+p.id+'">В корзину</button></div></div></div>'}).join(''):'<p class="sub">Ничего не найдено 🌱</p>'}
+$('grid').onclick=function(e){var a=e.target.dataset.a,f=e.target.dataset.f;
+if(a){cart[a]=(cart[a]||0)+1;upd();toast('Добавлено в корзину ✓')}
+if(f){fav[f]=!fav[f];toast(fav[f]?'Добавлено в избранное ♥':'Убрано из избранного');render()}};
+function total(){var s=0,n=0,co=0;P.forEach(function(p){var k=cart[p.id]||0;s+=k*p.p;n+=k;co+=k*p.co});return{s:s,n:n,co:co}}
+function upd(){var t=total();$('cnt').textContent=t.n;drawCart()}
+function drawCart(){
+var t=total(),h='';
+P.forEach(function(p){var k=cart[p.id];if(k)h+='<div class="it"><div class="m" style="background:'+p.bg+'">'+ico(p.t)+'</div><div class="n"><b>'+p.n+'</b><br>'+fmt(p.p)+'</div><div class="q2"><button data-m="'+p.id+'">−</button><b>'+k+'</b><button data-p="'+p.id+'">+</button></div></div>'});
+$('items').innerHTML=h||'<div class="ok"><div class="big">🧺</div><p>Корзина пуста. Добавьте что-нибудь из каталога!</p></div>';
+$('foot').innerHTML=t.n?'<p><b>Итого: '+fmt(t.s)+'</b><br><small>🌍 Вы сэкономите ~'+t.co+' кг CO₂ в год</small></p><form class="o" id="of"><input id="on" placeholder="Имя" required><input id="op" type="tel" placeholder="Телефон" value="" required><input id="oa" placeholder="Адрес доставки" required><button class="btn" type="submit">Оформить заказ</button></form>':''}
+$('items').onclick=function(e){var m=e.target.dataset.m,p=e.target.dataset.p;if(m){cart[m]--;if(cart[m]<1)delete cart[m]}if(p)cart[p]++;upd()};
+$('foot').addEventListener('submit',function(e){e.preventDefault();
+var t=total(),lines=P.filter(function(p){return cart[p.id]}).map(function(p){return p.n+' × '+cart[p.id]}).join('%0A');
+var nm=$('on').value,ph=$('op').value,ad=$('oa').value;
+var msg='Новый заказ%0AИмя: '+encodeURIComponent(nm)+'%0AТелефон: '+encodeURIComponent(ph)+'%0AАдрес: '+encodeURIComponent(ad)+'%0A'+encodeURIComponent(lines.replace(/%0A/g,'\n')).replace(/%0A/g,'%0A')+'%0AИтого: '+t.s+' тг';
+var wa='https://wa.me/77778241684?text='+msg;
+var ml='mailto:aisuorazimbet@gmail.com?subject='+encodeURIComponent('Заказ ЭкоДом')+'&body='+msg;
+$('items').innerHTML='<div class="ok"><div class="big">🎉</div><h3>Спасибо, '+nm.replace(/</g,'&lt;')+'!</h3><p>Заказ на '+fmt(t.s)+' готов. Отправьте его нам одним нажатием — так мы сразу его получим.</p></div>';
+$('foot').innerHTML='<div style="display:grid;gap:8px"><a class="btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+wa+'">💬 Отправить в WhatsApp</a><a class="btn o" style="text-align:center;text-decoration:none" href="'+ml+'">✉️ Отправить на почту</a><button class="chip" id="clr">Очистить корзину</button></div>';
+$('clr').onclick=function(){cart={};upd();openC(false)}});
+function openC(v){$('drawer').classList.toggle('on',v);$('ov').classList.toggle('on',v);if(v)drawCart()}
+$('cartBtn').onclick=function(){openC(true)};$('close').onclick=$('ov').onclick=function(){openC(false)};
+function calc(){
+var a=[+$('s1').value,+$('s2').value,+$('s3').value,+$('s4').value];
+for(var i=0;i<4;i++)$('v'+(i+1)).textContent=a[i];
+var kg=Math.round(52*(a[0]*0.083+a[1]*0.033+a[2]*0.11+a[3]*0.02));
+$('kg').textContent=kg;$('trees').textContent=Math.max(0,Math.round(kg/21*10)/10);
+$('bar').style.width=Math.min(100,kg/3)+'%';$('km').textContent='≈ '+Math.round(kg/0.17)+' км на машине';}
+['s1','s2','s3','s4'].forEach(function(i){$(i).oninput=calc});
+function preset(a,b,c,d){$('s1').value=a;$('s2').value=b;$('s3').value=c;$('s4').value=d;calc()}
+$('send').onclick=function(){var n=$('mn').value||'Без имени',t=$('mt').value;if(!t){toast('Напишите вопрос');return}
+location.href='mailto:aisuorazimbet@gmail.com?subject='+encodeURIComponent('Вопрос с сайта ЭкоДом')+'&body='+encodeURIComponent(n+': '+t)};
+$('theme').onclick=function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';this.textContent=dark?'🌙':'☀️'};
+document.querySelectorAll('[data-n]').forEach(function(el){var n=+el.dataset.n,s=0,st=n/60;var iv=setInterval(function(){s+=st;if(s>=n){s=n;clearInterval(iv)}el.textContent=Math.round(s).toLocaleString('ru-RU')},20)});
+cats();render();calc();upd();
+</script>
+</body>
+</html>
